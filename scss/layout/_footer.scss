@@ -1,0 +1,209 @@
+@use "../abstracts/mixins" as *;
+@use "../abstracts/typography" as *;
+@use "../abstracts/variables" as *;
+
+
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top:-20px;
+    background-color: $bg-color;
+    font-family: $font-primary;
+
+    .song {
+        @include align-center;
+        gap: 12px;
+
+        img {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .text-wrap {
+            h2 {
+                margin: 0;
+                color: $white;
+                font-size: $font-size-14;
+                font-weight: $font-semibold;
+                line-height: $line-height-120;
+            }
+
+            p {
+                margin: 2px 0 0;
+                color: $gray;
+                font-size: $font-size-12;
+                line-height: $line-height-120;
+            }
+        }
+
+        svg {
+            color: $white;
+            cursor: pointer;
+            transition: color 0.15s ease, transform 0.15s ease;
+
+            &:hover {
+                color: $primary-light;
+                transform: scale(1.08);
+            }
+        }
+    }
+
+    .controls {
+        flex: 1;
+        @include align-center;
+        justify-content: center;
+
+        .controls-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .controls-head {
+            @include align-center;
+            gap: 16px;
+
+            svg {
+                color: $white;
+                height: 22px;
+                cursor: pointer;
+                transition: color 0.15s ease, transform 0.15s ease;
+
+                &:hover {
+                    color: $primary-light;
+                    transform: scale(1.08);
+                }
+            }
+        }
+
+        .progress-wrapper {
+            @include align-center;
+            gap: 12px;
+            width: 100%;
+            color: $text-secondary;
+            font-size: $font-size-12;
+            font-weight: $font-medium;
+        }
+
+        .progress-bar {
+            -webkit-appearance: none;
+            appearance: none;
+            flex: 1;
+            height: 3px;
+            border-radius: 999px;
+            background: linear-gradient(to right,
+                    $primary-light 0%,
+                    $primary-light var(--progress, 0%),
+                    rgba($border-color, 0.9) var(--progress, 0%),
+                    rgba($border-color, 0.9) 100%);
+            cursor: pointer;
+            outline: none;
+            transition: height 0.15s ease;
+
+            &::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                appearance: none;
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+                background-color: $white;
+                cursor: pointer;
+                opacity: 0;
+                transition: opacity 0.15s ease;
+            }
+
+            &::-moz-range-thumb {
+                width: 10px;
+                height: 10px;
+                border: none;
+                border-radius: 50%;
+                background-color: $white;
+                cursor: pointer;
+                opacity: 0;
+                transition: opacity 0.15s ease;
+            }
+
+            &:hover {
+                height: 4px;
+
+                &::-webkit-slider-thumb,
+                &::-moz-range-thumb {
+                    opacity: 1;
+                }
+            }
+        }
+    }
+
+    .volume-control {
+        @include align-center;
+        gap: 10px;
+        width: 130px;
+        margin-right: 300px;
+
+        svg {
+            color: $text-secondary;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: color 0.15s ease;
+
+            &:hover {
+                color: $white;
+            }
+        }
+
+        .volume-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            flex: 1;
+            height: 3px;
+            border-radius: 999px;
+            background: linear-gradient(to right,
+                    $primary-light 0%,
+                    $primary-light var(--volume, 80%),
+                    rgba($border-color, 0.9) var(--volume, 80%),
+                    rgba($border-color, 0.9) 100%);
+            cursor: pointer;
+            outline: none;
+            transition: height 0.15s ease;
+
+            &::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                appearance: none;
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+                background-color: $white;
+                cursor: pointer;
+                opacity: 0;
+                transition: opacity 0.15s ease;
+            }
+
+            &::-moz-range-thumb {
+                width: 10px;
+                height: 10px;
+                border: none;
+                border-radius: 50%;
+                background-color: $white;
+                cursor: pointer;
+                opacity: 0;
+                transition: opacity 0.15s ease;
+            }
+
+            &:hover {
+                height: 4px;
+
+                &::-webkit-slider-thumb,
+                &::-moz-range-thumb {
+                    opacity: 1;
+                }
+            }
+        }
+    }
+}

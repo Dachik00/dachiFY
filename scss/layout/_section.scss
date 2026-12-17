@@ -1,0 +1,395 @@
+@use "../abstracts/mixins" as *;
+@use "../abstracts/typography" as *;
+@use "../abstracts/variables" as *;
+
+
+main {
+    section.hero-section {
+        background-image: url("../assets/images/travis-image.jpeg");
+        background-size: cover;
+        background-position: right center;
+        background-repeat: no-repeat;
+        width: 730px;
+        height: 200px;
+        border-radius: 10px;
+
+        .hero-title {
+            padding: 20px;
+
+            p {
+                color: $primary;
+                font-size: $font-size-16;
+            }
+
+            h1 {
+                font-size: $font-size-50;
+                color: $white;
+                font-weight: $font-semibold;
+                line-height: $line-height-120;
+            }
+
+            p:last-of-type {
+                color: $gray;
+                font-size: $font-size-18;
+            }
+        }
+
+        .hero-actions {
+            @include align-center;
+            padding: 20px;
+            gap: 10px;
+
+            a {
+                @include align-center;
+                padding: 7px 10px;
+                background-color: $primary-light;
+                border-radius: 50px;
+                gap: 5px;
+                transition: 0.2s ease;
+
+                &:hover {
+                    background-color: #9d73f8; // ოდნავ ღია იასამნისფერი
+                    transform: scale(1.03);
+                }
+
+                svg {
+                    color: $white;
+                }
+
+                span {
+                    color: $black;
+                    font-size: $font-size-16;
+                    font-weight: $font-bold;
+                }
+            }
+
+            button {
+                @include align-center;
+                cursor: pointer;
+                border: none;
+                border-radius: 50%;
+                background-color: $bg-secondary;
+                border: 1px solid $border-color;
+                padding: 8px 8px;
+                color: $gray;
+                text-align: center;
+                transition: transform 0.25s ease, background-color 0.2s ease;
+
+                &:hover {
+                    background-color: #5b41a3;
+                    transform: rotate(180deg) scale(1.06);
+                }
+            }
+        }
+    }
+}
+
+section.recently-played-section {
+    header.recently-played-header {
+        @include justify-between;
+        margin-top: 15px;
+
+        h2 {
+            color: $white;
+            font-size: $font-size-18;
+            font-weight: $font-semibold;
+        }
+
+        a {
+            color: $gray;
+            @include d-flex;
+            gap: 5px;
+        }
+
+    }
+
+    .artists-wrapper {
+        @include d-flex;
+        gap: 10px;
+
+    }
+
+    article.artists {
+        margin-top: 10px;
+        position: relative;
+        background-image: url("../assets/images/blond-image.jpeg");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+        width: 138px;
+        height: 135px;
+        border-radius: 7px;
+        cursor: pointer;
+
+        &:nth-child(2) {
+            background-image: url("../assets/images/kendrick-image.jpeg");
+        }
+
+        &:nth-child(3) {
+            background-image: url("../assets/images/igor-image.jpeg");
+        }
+
+        &:nth-child(4) {
+            background-image: url("../assets/images/random-accses.jpeg");
+        }
+
+        a {
+            position: absolute;
+            inset: 0;
+
+            svg {
+                position: absolute;
+                width: 35px;
+                height: 35px;
+                bottom: 35px;
+                right: 10px;
+            }
+        }
+
+        .text-side {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 28px 12px 10px;
+            border-bottom-left-radius: 7px;
+            border-bottom-right-radius: 7px;
+            background: linear-gradient(to top,
+                    rgba(21, 19, 32, 0.95) 0%,
+                    rgba(21, 19, 32, 0.72) 38%,
+                    rgba(21, 19, 32, 0) 100%);
+
+            p {
+                @include column;
+                color: $white;
+                font-size: $font-size-16;
+                line-height: $line-height-150;
+
+                span {
+                    font-size: $font-size-14;
+                    color: $gray;
+                }
+            }
+        }
+    }
+}
+
+section.gallery {
+    header.gallery-header {
+        padding-top: 10px;
+
+        h2 {
+            width: 60px;
+            color: $white;
+            font-size: $font-size-18;
+            font-weight: $font-semibold;
+            padding-bottom: 4px;
+            border-bottom: 2px solid $primary;
+            margin-bottom: 10px
+        }
+    }
+
+    .gallery-images {
+        @include d-flex;
+        gap: 10px;
+
+        img {
+
+            width: 138px;
+            height: 105px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+    }
+}
+
+section.travis-scot {
+    position: relative;
+    margin-left: -60px;
+    width: 220px;
+    margin-top: 22px;
+
+    article.travis-scot-side {
+        border-radius: 10px;
+        background-image: url("../assets/images/right-aside-main-image.jpeg");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+        height: 379px;
+        width: 240px;
+        border: 1px solid $border-color;
+
+        .travis-wrapper {
+            position: absolute;
+            bottom: 10px;
+            left: 15px;
+        }
+
+        .travis-text {
+            h2 {
+                font-size: $font-size-32;
+                line-height: $line-height-150;
+                color: $white;
+                font-weight: $font-semibold;
+            }
+
+            p {
+                font-size: $font-size-16;
+                color: $gray;
+                padding-bottom: 10px
+            }
+        }
+
+        .buttons {
+            @include align-center;
+
+            a {
+                @include align-center;
+                gap: 5px;
+                color: $white;
+                padding: 5px 30px;
+                border: 2px solid $white;
+                border-radius: 50px;
+                white-space: nowrap;
+                flex-shrink: 0;
+                transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+
+                &:hover {
+                    background-color: $white;
+                    color: #0b0b0f;
+                    transform: scale(1.03);
+                }
+            }
+
+            button {
+                border: none;
+                background: none;
+
+                svg.heart {
+                    cursor: pointer;
+                    color: $white;
+                    padding: 5px 5px;
+                    border: 1.5px solid $border-color;
+                    border-radius: 50%;
+                    transition: 0.2s ease;
+
+                    &:hover {
+                        border-color: $white;
+                        transform: scale(1.08);
+                    }
+                }
+            }
+        }
+    }
+}
+
+section.live-event {
+    width: 240px;
+    margin-left: -60px;
+    margin-top: 10px;
+
+    article.live-event-card {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        box-sizing: border-box;
+        width: 240px;
+        padding: 5px;
+        font-family: $font-primary;
+        background-color: $sidebar-color;
+        border: 1px solid $border-color;
+        border-radius: 12px;
+
+        .live-header {
+            @include align-center;
+            justify-content: space-between;
+
+            h3 {
+                font-size: $font-size-14;
+                font-weight: $font-semibold;
+                line-height: $line-height-120;
+                color: $text-color;
+            }
+
+            .live-badge {
+                @include align-center;
+                gap: 5px;
+                padding: 2px 8px;
+                border-radius: 50px;
+                background-color: rgba($primary, 0.15);
+                font-size: $font-size-12;
+                font-weight: $font-medium;
+                line-height: $line-height-150;
+                color: $primary-light;
+
+                &::before {
+                    content: "";
+                    width: 5px;
+                    height: 5px;
+                    border-radius: 50%;
+                    background-color: $primary-light;
+                    animation: live-pulse 1.6s ease-in-out infinite;
+                }
+            }
+        }
+
+        .live-photo {
+            box-sizing: border-box;
+            height:80px;
+            background-image: url("../assets/images/khidze-image.jpeg");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            border: 1px solid $border-color;
+            border-radius: 8px;
+        }
+
+        .live-title {
+            font-size: $font-size-14;
+            font-weight: $font-semibold;
+            line-height: $line-height-120;
+            color: $white;
+        }
+
+        .live-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+
+            li {
+                @include align-center;
+                gap: 4px;
+                font-size: $font-size-12;
+                color: $gray;
+                white-space: nowrap;
+
+                svg {
+                    width: 12px;
+                    height: 12px;
+                    flex-shrink: 0;
+                }
+            }
+        }
+
+        .live-watch {
+            @include align-center;
+            @include justify-center;
+            padding: 6px;
+            font-size: $font-size-14;
+            font-weight: $font-semibold;
+            color: $white;
+            background-color: $primary;
+            border-radius: 8px;
+            margin-top: 8px;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+
+            &:hover {
+                background-color: $primary-light;
+                transform: scale(1.02);
+            }
+        }
+    }
+}

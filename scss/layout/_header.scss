@@ -1,0 +1,68 @@
+@use "../abstracts/mixins" as *;
+@use "../abstracts/typography" as *;
+@use "../abstracts/variables" as *;
+
+
+.main-content {
+    @include column;
+}
+
+header.hero-header {
+
+
+    padding-block: 10px 16px;
+
+    .input {
+        position: relative;
+        @include align-center;
+
+        input {
+
+            width: 400px;
+            padding: 15px;
+            border-radius: 50px;
+            border: none;
+            background-color: $input-bg;
+            outline: none;
+
+            &::placeholder {
+                padding-left: 30px;
+                color: $gray;
+            }
+        }
+
+        svg {
+            position: absolute;
+            left: 10px;
+            cursor: pointer;
+            color: $white;
+        }
+    }
+}
+
+aside.right-aside {
+    width: 100px;
+    background-color: $bg-color;
+    padding: 15px 40px;
+    
+
+    header.aside-header {
+        @include align-center;
+        justify-content: flex-end;
+        gap: 15px;
+
+        svg {
+            color: $white;
+            cursor: pointer;
+        }
+
+        a {
+            img {
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+            }
+        }
+    }
+}
+

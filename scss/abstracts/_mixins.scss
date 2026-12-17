@@ -1,0 +1,23 @@
+@mixin align-center {
+    display: flex;
+    align-items: center;
+};
+
+@mixin column {
+    display: flex;
+    flex-direction: column;
+};
+
+@mixin justify-between{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+@mixin d-flex{
+    display: flex;
+}
+
+@mixin justify-center{
+    display: flex;
+    justify-content: center;
+}

@@ -1,0 +1,18 @@
+{
+  "name": "spotify-scss",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "sass": "sass scss/main.scss css/style.css --watch",
+    "dev": "concurrently \"npm run sass\" \"serve .\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "sass": "^1.109.0",
+    "serve": "^14.2.8"
+  }
+}

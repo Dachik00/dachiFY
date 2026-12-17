@@ -1,0 +1,216 @@
+@use "../abstracts/mixins" as *;
+@use "../abstracts/typography" as *;
+@use "../abstracts/variables" as *;
+
+
+body {
+    background-color: $bg-color;
+    font-family: $font-primary;
+}
+
+.container {
+    max-width: 220px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.app-layout {
+    @include d-flex;
+    gap: 35px;
+}
+
+aside {
+    background-color: $sidebar-color;
+    max-width: 270px;
+    height: 600px;
+    border-radius: 0px 10px 10px 0px;
+    padding-inline: 30px 20px;
+
+    .side-bar {
+        padding-top: 15px;
+
+        a.brand {
+            @include align-center;
+            margin-bottom: 15px;
+            gap: 7px;
+            font-size: $font-size-18;
+            font-weight: $font-bold;
+            color: $white;
+
+
+        }
+    }
+
+    nav.nav-menu {
+        ul {
+            @include column;
+            gap: 15px;
+
+            li {
+
+                a {
+                    @include align-center;
+                    gap: 10px;
+                    padding: 5px 10px;
+                    border-radius: 999px;
+                    font-size: $font-size-18;
+                    color: $text-secondary;
+                    transition: color 0.55s ease;
+
+                    span {
+                        color: $text-color;
+                    }
+
+                    &:hover {
+                        background-color: #3B0B7A;
+
+
+                        span {
+                            color: $text-color;
+                        }
+                    }
+
+                }
+
+                &:last-child {
+                    padding-bottom: 20px;
+                    border-bottom: 2px solid rgb(123, 116, 116);
+                    width: 200px;
+                }
+            }
+        }
+    }
+
+
+    section.promo-card {
+        .promo-card-text {
+            @include justify-between;
+            margin-block: 10px;
+
+            p {
+                font-size: $font-size-18;
+                color: $white ;
+                font-weight: $font-semibold;
+            }
+
+            button {
+                background-color: $border-color;
+                color: $white;
+                font-size: $font-size-18;
+                border-radius: 50%;
+                padding: 10px 15px;
+                cursor: pointer;
+                border: none;
+                transform-origin: center;
+                transition: transform 0.3s ease, color 0.25s ease;
+
+                &:hover {
+
+                    transform: rotate(90deg);
+                    color: $primary-light;
+
+                }
+            }
+
+        }
+
+        article.library-item {
+            @include align-center;
+
+            .library-item-wrapper {
+                @include column;
+                gap: 20px;
+            }
+
+            svg {
+                cursor: pointer;
+                width: 25px;
+                height: 25px;
+                transition: 0.30s ease, stroke 0.35s ease, transform 1.2s ease;
+                cursor: pointer;
+            }
+
+            svg.heart-wrapper:hover {
+                fill: $primary-light;
+                stroke: $primary-light;
+            }
+
+
+            svg.clock-wrapper:hover {
+                stroke: $primary-light;
+            }
+
+            svg.note-wrapper:hover {
+                stroke: $primary-light;
+            }
+
+            .library-item-info {
+                @include align-center;
+                gap: 20px;
+
+                .text-wrapper {
+                    @include d-flex;
+                    @include column;
+
+                    h3 {
+                        color: $white;
+                        line-height: $line-height-150;
+                    }
+
+                    p {
+                        color: $gray;
+                        font-size: $font-size-14;
+                    }
+                }
+            }
+        }
+
+        article.live-banner {
+            position: relative;
+            margin-top: 20px;
+            height: 70px;
+            border-radius: 10px;
+            overflow: hidden;
+            background:
+                linear-gradient(to top, rgba(16, 8, 36, 0.78), rgba(155, 48, 255, 0.12)),
+                url("../assets/images/background-img.jpeg") center / cover no-repeat;
+            padding: 20px;
+
+            .live-banner-content {
+                @include justify-between;
+                position: absolute;
+                top: 60px;
+                right: 10px;
+                padding-left: 10px;
+
+                h3 {
+                    margin: 0;
+                    color: $white;
+                    font-size: $font-size-16;
+                    font-weight: $font-semibold;
+                    line-height: $line-height-120;
+                    max-width: 170px;
+                }
+
+                .live-banner-link {
+                    svg {
+                        width: 30px;
+                        height: 30px;
+
+                    }
+
+                    border-radius: 50%;
+                    transition: transform 0.2s ease,
+                    box-shadow 0.5s ease;
+
+                    &:hover {
+                        transform: scale(1.07);
+                        filter: brightness(1.08);
+                        box-shadow: 0 0 14px rgba(155, 48, 255, 0.55);
+                    }
+                }
+            }
+        }
+    }
+}
+
