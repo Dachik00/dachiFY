@@ -1,6 +1,6 @@
 Spotify-ის ინტერფეისით შთაგონებული მუსიკალური ვებგვერდი, შექმნილი სემანტიკური HTML5-ისა და Sass/SCSS-ის გამოყენებით.
 
-![Project Preview](./my-spotify.png)
+![Project Preview](./assets/images/dachy-fy-preview.png)
 
 ## გამოყენებული ტექნოლოგიები
 * **HTML5** — სემანტიკური სტრუქტურა
